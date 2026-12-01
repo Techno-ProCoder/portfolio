@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarpit Kumar Roul — Full-Stack Systems, Data Pipelines &amp; ML</title>
+  <meta name="description" content="Portfolio of Aarpit Kumar Roul — B.Tech CSE undergraduate at Thapar Institute of Engineering & Technology (9.15 CGPA), Springer LNCS (ICDCIT 2026) published researcher, and CodeChef Diamond Badge holder (1,800+ problems solved)." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       THEME VARIABLES (DARK DEFAULT + CRISP EDITORIAL LIGHT MODE)
+       ===================================================================== */
+    :root,
+    [data-theme="dark"] {
+      --bg-page: #080b12;
+      --bg-surface: #0f1522;
+      --bg-surface-hover: #161f32;
+      --bg-elevated: #0b101b;
+      --bg-nav: rgba(8, 11, 18, 0.84);
+      --border-hairline: #1e293b;
+      --border-strong: #334155;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-cyan: #06b6d4;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-border: rgba(59, 130, 246, 0.45);
+      --accent-text: #60a5fa;
+      --card-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.7);
+      --hero-fade-left: linear-gradient(90deg, #080b12 0%, #080b12 28%, rgba(8, 11, 18, 0.78) 56%, rgba(8, 11, 18, 0.18) 100%);
+      --hero-fade-bottom: linear-gradient(180deg, rgba(8, 11, 18, 0.22) 0%, rgba(8, 11, 18, 0) 45%, #080b12 100%);
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-text: #34d399;
+      --success-border: rgba(16, 185, 129, 0.45);
+      --danger-bg: rgba(244, 63, 94, 0.14);
+      --danger-text: #fb7185;
+      --danger-border: rgba(244, 63, 94, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-hover: #f1f5f9;
+      --bg-elevated: #f1f5f9;
+      --bg-nav: rgba(248, 250, 252, 0.88);
+      --border-hairline: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-cyan: #0891b2;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --accent-border: rgba(37, 99, 235, 0.38);
+      --accent-text: #2563eb;
+      --card-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.12);
+      --hero-fade-left: linear-gradient(90deg, #f8fafc 0%, #f8fafc 28%, rgba(248, 250, 252, 0.84) 56%, rgba(248, 250, 252, 0.25) 100%);
+      --hero-fade-bottom: linear-gradient(180deg, rgba(248, 250, 252, 0.2) 0%, rgba(248, 250, 252, 0) 45%, #f8fafc 100%);
+      --success-bg: rgba(16, 185, 129, 0.12);
+      --success-text: #059669;
+      --success-border: rgba(16, 185, 129, 0.4);
+      --danger-bg: rgba(225, 29, 72, 0.1);
+      --danger-text: #e11d48;
+      --danger-border: rgba(225, 29, 72, 0.35);
+    }
+
+    /* Base & smooth theme transitions */
+    html, body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .theme-surface {
+      background-color: var(--bg-surface);
+      border-color: var(--border-hairline);
+      transition: background-color 0.28s ease, border-color 0.28s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .theme-elevated {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-hairline);
+      transition: background-color 0.28s ease, border-color 0.28s ease;
+    }
+
+    .theme-border {
+      border-color: var(--border-hairline);
+      transition: border-color 0.28s ease;
+    }
+
+    .text-t-primary { color: var(--text-primary); }
+    .text-t-secondary { color: var(--text-secondary); }
+    .text-t-muted { color: var(--text-muted); }
+    .text-t-accent { color: var(--accent-text); }
+
+    ::selection {
+      background: rgba(59, 130, 246, 0.32);
+      color: var(--text-primary);
+    }
+
+    /* Scrollbar */
+    .code-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .code-scroll::-webkit-scrollbar-track { background: transparent; }
+    .code-scroll::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 9999px;
+    }
+
+    /* Top Scroll Progress Bar */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 100;
+      background: linear-gradient(90deg, var(--accent), var(--accent-cyan), #6366f1);
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.7);
+      transition: width 0.08s linear;
+    }
+
+    /* Accordion Smooth Expand */
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-open="true"] > .accordion-body { grid-template-rows: 1fr; }
+    [data-open="true"] .accordion-chevron { transform: rotate(180deg); }
+    .accordion-inner { overflow: hidden; }
+
+    /* Interactive Card Hover Glow */
+    .interactive-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--card-shadow);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.28s ease;
+    }
+    .interactive-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px -16px rgba(59, 130, 246, 0.25);
+    }
+
+    /* Skill Pill Tactile Bounce */
+    .skill-pill {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    }
+    .skill-pill:hover {
+      transform: translateY(-2px) scale(1.04);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      background-color: var(--accent-soft);
+    }
+    .skill-pill.active-skill {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    /* Project Row Highlight */
+    .project-row {
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .project-row:hover {
+      background-color: var(--bg-surface-hover);
+    }
+    .project-row.skill-matched {
+      background-color: var(--accent-soft);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    /* Theme Toggle Icon Animation */
+    #themeToggleBtn svg {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+    }
+    [data-theme="dark"] #iconSun { opacity: 1; transform: rotate(0deg) scale(1); }
+    [data-theme="dark"] #iconMoon { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+    [data-theme="light"] #iconSun { opacity: 0; transform: rotate(90deg) scale(0.5); }
+    [data-theme="light"] #iconMoon { opacity: 1; transform: rotate(0deg) scale(1); }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Confetti Particle */
+    .confetti-piece {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 2px;
+      will-change: transform, opacity;
+    }
+
+    /* Print / Save as PDF Clean Resume Output */
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      #resume { border: none !important; padding: 0 !important; margin: 0 !important; }
+      #resumeWrapper { display: block !important; max-height: none !important; overflow: visible !important; }
+      #resumeDocument {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      #resumeDocument * {
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+        background: transparent !important;
+      }
+      #resumeDocument a { text-decoration: underline !important; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scrollProgress" class="no-print" aria-hidden="true"></div>
+
+  <!-- Floating Toast Notification -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="no-print pointer-events-none fixed bottom-6 left-1/2 z-[90] -translate-x-1/2 translate-y-6 rounded-full border px-4 py-2 font-mono text-xs font-medium opacity-0 shadow-xl backdrop-blur-md transition-all duration-300"
+    style="background-color: var(--bg-surface); border-color: var(--accent-border); color: var(--text-primary);"
+  >
+    Copied to clipboard!
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY NAVBAR WITH ONE-CLICK LIGHT/DARK TOGGLE & CMD+K             -->
+  <!-- ===================================================================== -->
+  <header
+    class="no-print sticky top-0 z-50 border-b backdrop-blur-md"
+    style="background-color: var(--bg-nav); border-color: var(--border-hairline);"
+  >
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-8">
+      <!-- Brand -->
+      <a href="#" class="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-t-primary transition hover:opacity-85">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+        </span>
+        <span>Aarpit Kumar Roul</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary" class="hidden items-center gap-5 lg:flex">
+        <a href="#projects" class="text-xs font-medium text-t-secondary transition hover:text-t-primary">Projects</a>
+        <a href="#published" class="text-xs font-medium text-t-secondary transition hover:text-t-primary">Publication</a>
+        <a href="#tools" class="text-xs font-medium text-t-secondary transition hover:text-t-primary">Tools</a>
+        <a href="#resume" class="text-xs font-medium text-t-secondary transition hover:text-t-primary">Resume</a>
+
+        <span class="h-3.5 w-px" style="background-color: var(--border-hairline);" aria-hidden="true"></span>
+
+        <!-- Quick Links -->
+        <a
+          href="https://github.com/Techno-ProCoder"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-md border px-2.5 py-1 font-mono text-[11px] text-t-secondary transition hover:text-t-primary"
+          style="background-color: var(--bg-surface); border-color: var(--border-hairline);"
+        >
+          GitHub ↗
+        </a>
+        <a
+          href="https://www.codechef.com/users/aroul_be24"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-md border px-2.5 py-1 font-mono text-[11px] text-t-secondary transition hover:text-t-accent"
+          style="background-color: var(--bg-surface); border-color: var(--border-hairline);"
+        >
+          CodeChef ↗
+        </a>
+
+        <!-- Command Palette Trigger -->
+        <button
+          id="cmdPaletteBtn"
+          type="button"
+          title="Open Command Palette (Ctrl+K or Cmd+K)"
+          class="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px] text-t-secondary transition hover:border-blue-500/60 hover:text-t-primary"
+          style="background-color: var(--bg-surface); border-color: var(--border-hairline);"
+        >
+          <span>⌘K</span>
+        </button>
+
+        <!-- One-Click Light/Dark Theme Toggle -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle Light and Dark theme"
+          title="Switch Light / Dark mode (Shortcut: T)"
+          class="relative inline-flex h-8 w-8 items-center justify-center rounded-lg border text-t-primary transition hover:scale-105 hover:border-blue-500/60"
+          style="background-color: var(--bg-surface); border-color: var(--border-hairline);"
+        >
+          <!-- Sun Icon (shown in Dark mode -> click to go Light) -->
+          <svg id="iconSun" class="absolute h-4 w-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in Light mode -> click to go Dark) -->
+          <svg id="iconMoon" class="absolute h-4 w-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Mobile Controls -->
+      <div class="flex items-center gap-2 lg:hidden">
+        <button
+          id="cmdPaletteBtnMobile"
+          type="button"
+          aria-label="Open Command Palette"
+          class="rounded-md border px-2 py-1.5 font-mono text-[11px] text-t-secondary"
+          style="background-color: var(--bg-surface); border-color: var(--border-hairline);"
+        >
+          ⌘K
+        </button>
+        <button
+          id="themeToggleBtnMobile"
+          type="button"
+          aria-label="Toggle Light and Dark theme"
+          class="inline-flex h-8 w-8 items-center justify-center rounded-md border text-t-primary"
+          style="background-color: var(--bg-surface); border-color: var(--border-hairline);"
+        >
+          <span id="mobileThemeEmoji" class="text-sm leading-none">☀️</span>
+        </button>
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          class="inline-flex h-8 w-8 items-center justify-center rounded-md border text-t-secondary"
+          style="background-color: var(--bg-surface); border-color: var(--border-hairline);"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobileMenu" class="hidden border-t px-5 py-4 lg:hidden" style="background-color: var(--bg-page); border-color: var(--border-hairline);">
+      <div class="flex flex-col gap-3">
+        <a href="#simulator" class="mobile-nav-link py-1 text-sm text-t-secondary hover:text-t-primary">RBAC Simulator</a>
+        <a href="#projects" class="mobile-nav-link py-1 text-sm text-t-secondary hover:text-t-primary">Projects (10)</a>
+        <a href="#published" class="mobile-nav-link py-1 text-sm text-t-secondary hover:text-t-primary">Publication</a>
+        <a href="#tools" class="mobile-nav-link py-1 text-sm text-t-secondary hover:text-t-primary">Tools</a>
+        <a href="#resume" class="mobile-nav-link py-1 text-sm text-t-secondary hover:text-t-primary">Resume</a>
+        <a href="#contact" class="mobile-nav-link py-1 text-sm text-t-secondary hover:text-t-primary">Contact</a>
+        <div class="mt-2 flex flex-wrap gap-2 border-t pt-3" style="border-color: var(--border-hairline);">
+          <a href="https://github.com/Techno-ProCoder" target="_blank" rel="noopener noreferrer" class="rounded-md border px-3 py-1.5 font-mono text-xs text-t-primary" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/aarpit-kumar" target="_blank" rel="noopener noreferrer" class="rounded-md border px-3 py-1.5 font-mono text-xs text-t-primary" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">LinkedIn ↗</a>
+          <a href="https://www.codechef.com/users/aroul_be24" target="_blank" rel="noopener noreferrer" class="rounded-md border px-3 py-1.5 font-mono text-xs text-t-primary" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">CodeChef ↗</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION WITH MOUSE-REACTIVE MATRIX CANVAS & CLICK RIPPLES     -->
+    <!-- ===================================================================== -->
+    <section id="heroSection" class="no-print relative cursor-crosshair overflow-hidden border-b theme-border">
+      <!-- Interactive Canvas -->
+      <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <canvas id="matrixCanvas" class="h-full w-full"></canvas>
+        <div class="absolute inset-0" style="background: var(--hero-fade-left);"></div>
+        <div class="absolute inset-0" style="background: var(--hero-fade-bottom);"></div>
+      </div>
+
+      <div class="relative z-10 mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
+        <div class="max-w-2xl">
+          <div
+            class="mb-5 inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] text-t-secondary"
+            style="background-color: var(--bg-surface); border-color: var(--border-hairline);"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            <span>Patiala, India · Click anywhere on hero for code ripples</span>
+          </div>
+
+          <h1 class="text-4xl font-extrabold leading-[1.06] tracking-[-0.035em] text-t-primary sm:text-5xl lg:text-6xl">
+            Building data-driven systems, full-stack apps &amp; ML research.
+          </h1>
+
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-t-secondary sm:text-lg">
+            Third-year Computer Science undergraduate at Thapar Institute of Engineering &amp; Technology (9.15 CGPA).
+            Published at Springer LNCS (ICDCIT 2026), Diamond Badge on CodeChef (1,800+ solved), and builder of multi-tenant full-stack &amp; security systems.
+          </p>
+
+          <!-- CTAs -->
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <button
+              id="heroWriteBtn"
+              type="button"
+              class="copy-email-trigger inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:scale-[1.02] active:scale-[0.98]"
+              style="background-color: var(--accent);"
+            >
+              <span>Write to me</span>
+              <span class="font-mono text-xs opacity-80">✦</span>
+            </button>
+            <a
+              href="#simulator"
+              class="inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-medium text-t-primary transition hover:scale-[1.02] hover:border-blue-500/60"
+              style="background-color: var(--bg-surface); border-color: var(--border-hairline);"
+            >
+              Explore RBAC Demo
+            </a>
+            <a
+              href="#resume"
+              class="inline-flex items-center justify-center rounded-lg border px-4 py-2.5 font-mono text-xs font-medium text-t-secondary transition hover:border-blue-500/60 hover:text-t-primary"
+              style="background-color: var(--bg-surface); border-color: var(--border-hairline);"
+            >
+              View Resume ↓
+            </a>
+          </div>
+
+          <!-- Compact Live Stats Bar -->
+          <div
+            id="statsBar"
+            class="mt-10 grid grid-cols-2 gap-3 rounded-xl border p-4 sm:grid-cols-4"
+            style="background-color: var(--bg-surface); border-color: var(--border-hairline); box-shadow: var(--card-shadow);"
+          >
+            <div>
+              <div class="font-mono text-xl font-bold text-t-primary">
+                <span class="count-up" data-target="9.15" data-decimals="2">0.00</span>
+              </div>
+              <div class="mt-0.5 font-mono text-[11px] text-t-muted">CGPA · TIET</div>
+            </div>
+            <div>
+              <div class="font-mono text-xl font-bold text-t-accent">
+                <span class="count-up" data-target="1800" data-decimals="0" data-suffix="+">0+</span>
+              </div>
+              <div class="mt-0.5 font-mono text-[11px] text-t-muted">CodeChef Solved</div>
+            </div>
+            <div>
+              <div class="font-mono text-xl font-bold text-t-primary">
+                <span class="count-up" data-target="10" data-decimals="0">0</span>
+              </div>
+              <div class="mt-0.5 font-mono text-[11px] text-t-muted">Shipped Projects</div>
+            </div>
+            <div>
+              <div class="font-mono text-xl font-bold text-t-primary">
+                <span class="count-up" data-target="1" data-decimals="0">0</span>
+              </div>
+              <div class="mt-0.5 font-mono text-[11px] text-t-muted">Springer LNCS '26</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. INTERACTIVE SHOWCASE: AUTOMOD CRM, TAKEN APART (#simulator)        -->
+    <!-- ===================================================================== -->
+    <section id="simulator" class="no-print reveal scroll-mt-16 border-b theme-border">
+      <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+        <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+          <!-- Left Side: Explanation + Controls -->
+          <div class="lg:col-span-4">
+            <span
+              class="inline-block rounded-md border px-2.5 py-1 font-mono text-[11px] text-t-accent"
+              style="background-color: var(--accent-soft); border-color: var(--accent-border);"
+            >
+              Flagship Architecture
+            </span>
+            <h2 class="mt-4 text-2xl font-bold tracking-tight text-t-primary sm:text-3xl">
+              Automod CRM, taken apart
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-t-secondary">
+              Automod CRM enforces multi-tenant company &amp; branch isolation across 10 access tiers
+              (<span class="font-mono text-xs text-t-primary">tier0</span> Platform Admin through
+              <span class="font-mono text-xs text-t-primary">tier8</span> Driver) across 116 Express route modules, 101 controllers, and PostgreSQL.
+            </p>
+            <p class="mt-3 text-sm leading-relaxed text-t-secondary">
+              Pick any role tier and API endpoint on the right to watch the live middleware trace
+              (<span class="font-mono text-xs text-t-primary">authenticateToken → requireTier → requirePermission</span>) and SQL tenant scoping in action.
+            </p>
+
+            <!-- Auto-Demo & Reset -->
+            <div class="mt-6 flex flex-wrap items-center gap-2.5">
+              <button
+                id="btnAutoDemo"
+                type="button"
+                class="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 font-mono text-xs font-semibold text-white transition hover:opacity-90"
+                style="background-color: var(--accent);"
+              >
+                ▶ Run Auto-Demo
+              </button>
+              <button
+                id="btnResetSim"
+                type="button"
+                class="rounded-lg border px-3.5 py-2 font-mono text-xs font-medium text-t-secondary transition hover:text-t-primary"
+                style="background-color: var(--bg-surface); border-color: var(--border-hairline);"
+              >
+                Reset
+              </button>
+            </div>
+
+            <a
+              href="https://github.com/Techno-ProCoder/automod-crm"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-t-accent underline underline-offset-4 transition hover:opacity-80"
+            >
+              Inspect automod-crm on GitHub ↗
+            </a>
+          </div>
+
+          <!-- Right Side: Interactive Simulator -->
+          <div class="lg:col-span-8">
+            <div class="interactive-card rounded-xl p-5 sm:p-6">
+              <!-- Role Tier Pills -->
+              <div>
+                <div class="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-t-muted">
+                  1. Select Role Tier
+                </div>
+                <div id="roleSelector" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <!-- API Endpoint Buttons -->
+              <div class="mt-5">
+                <div class="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-t-muted">
+                  2. Trigger API Endpoint
+                </div>
+                <div id="endpointSelector" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <!-- Live Status + Middleware Trace -->
+              <div class="mt-6 rounded-lg border p-4 theme-elevated">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3 theme-border">
+                  <div class="flex items-center gap-2.5">
+                    <span id="httpBadge" class="rounded px-2.5 py-0.5 font-mono text-xs font-bold">200 OK</span>
+                    <span id="latencyBadge" class="font-mono text-xs text-t-muted">14 ms</span>
+                  </div>
+                  <span id="actorMeta" class="font-mono text-[11px] text-t-secondary">tier1 · cmp_7b3c91a4</span>
+                </div>
+
+                <!-- Middleware Chain -->
+                <div id="middlewareTrace" class="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-3"></div>
+
+                <!-- Live JSON Response / Audit Log -->
+                <div class="mt-4">
+                  <div class="mb-1.5 flex items-center justify-between">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-t-muted">JSON Response &amp; Audit Log</span>
+                    <span id="logCount" class="font-mono text-[10px] text-t-muted">1 event</span>
+                  </div>
+                  <pre
+                    id="simJsonOutput"
+                    class="code-scroll max-h-52 overflow-auto rounded-md border p-3 font-mono text-[11.5px] leading-relaxed text-t-primary"
+                    style="background-color: var(--bg-page); border-color: var(--border-hairline);"
+                  ></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. PROJECTS SECTION ("Built it. Shipped it." — ALL 10 PROJECTS)       -->
+    <!-- ===================================================================== -->
+    <section id="projects" class="no-print reveal scroll-mt-16 border-b theme-border">
+      <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight text-t-primary sm:text-3xl">
+              Built it. Shipped it.
+            </h2>
+            <p id="activeSkillBanner" class="mt-1.5 hidden font-mono text-xs text-t-accent"></p>
+          </div>
+          <span class="font-mono text-xs text-t-muted">Click any row to expand architecture &amp; stack</span>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="projectFilters" class="mb-8 flex flex-wrap items-center gap-2"></div>
+
+        <!-- Expandable Rows -->
+        <div id="projectsList" class="border-t theme-border"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. RESEARCH PUBLICATION SECTION ("Published.")                        -->
+    <!-- ===================================================================== -->
+    <section id="published" class="no-print reveal scroll-mt-16 border-b theme-border">
+      <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <h2 class="text-2xl font-bold tracking-tight text-t-primary sm:text-3xl">Published.</h2>
+          <span class="font-mono text-xs text-t-muted">Peer-reviewed international conference paper</span>
+        </div>
+
+        <article class="interactive-card rounded-xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span
+              class="inline-flex items-center rounded-md border px-2.5 py-1 font-mono text-xs text-t-accent"
+              style="background-color: var(--accent-soft); border-color: var(--accent-border);"
+            >
+              ICDCIT 2026 · Springer (LNCS) · Jan 16, 2026
+            </span>
+            <a
+              href="https://doi.org/10.1007/978-3-032-16632-6_33"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 font-mono text-xs font-semibold text-white transition hover:opacity-90"
+              style="background-color: var(--accent);"
+            >
+              Read on Springer (DOI) ↗
+            </a>
+          </div>
+
+          <h3 class="mt-5 text-xl font-bold tracking-tight text-t-primary sm:text-2xl">
+            Fusing Personality Profiles and Social Media Insights for Stress Detection
+          </h3>
+          <p class="mt-1.5 font-mono text-xs text-t-muted">
+            22nd International Conference on Distributed Computing and Intelligent Technology (ICDCIT 2026) – Springer (LNCS) · Jan 16, 2026
+          </p>
+
+          <p class="mt-4 max-w-4xl text-sm leading-relaxed text-t-secondary">
+            Developed a two-step stress detection framework integrating personality traits inferred from users' social media activity with linguistic cues. Evaluated on two widely adopted datasets, outperforming comparable techniques across heterogeneous users and varying data conditions.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. CAPABILITIES SECTION ("What I take on")                            -->
+    <!-- ===================================================================== -->
+    <section id="capabilities" class="no-print reveal scroll-mt-16 border-b theme-border">
+      <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+          <div class="lg:col-span-4">
+            <h2 class="text-2xl font-bold tracking-tight text-t-primary sm:text-3xl">
+              What I take on
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-t-secondary">
+              Open to internships and engineering roles across Full-Stack Development, Database Architecture, Data &amp; Business Analytics, and Applied ML.
+            </p>
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                class="copy-email-trigger inline-flex items-center justify-center rounded-lg px-4 py-2 text-xs font-semibold text-white transition hover:opacity-90"
+                style="background-color: var(--accent);"
+              >
+                Write to me
+              </button>
+              <a
+                href="https://github.com/Techno-ProCoder"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center rounded-lg border px-4 py-2 text-xs font-medium text-t-primary transition hover:border-blue-500/60"
+                style="background-color: var(--bg-surface); border-color: var(--border-hairline);"
+              >
+                See my GitHub ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-8">
+            <div class="interactive-card rounded-xl p-5">
+              <h3 class="text-sm font-semibold text-t-primary">Full-Stack Engineering</h3>
+              <p class="mt-2 text-xs leading-relaxed text-t-secondary sm:text-sm">
+                React 18, Vite, Node.js, Express, REST APIs, PWA support, and multi-tenant role-based access control (RBAC).
+              </p>
+            </div>
+            <div class="interactive-card rounded-xl p-5">
+              <h3 class="text-sm font-semibold text-t-primary">Database &amp; SQL Architecture</h3>
+              <p class="mt-2 text-xs leading-relaxed text-t-secondary sm:text-sm">
+                PostgreSQL, OracleDB, PL/pgSQL triggers &amp; stored procedures, 3NF normalization, and ACID transaction safety.
+              </p>
+            </div>
+            <div class="interactive-card rounded-xl p-5">
+              <h3 class="text-sm font-semibold text-t-primary">Data &amp; Business Analytics</h3>
+              <p class="mt-2 text-xs leading-relaxed text-t-secondary sm:text-sm">
+                SQL, Python, Pandas, NumPy, Power BI, DAX, Excel/VBA, exploratory data analysis, and executive dashboards.
+              </p>
+            </div>
+            <div class="interactive-card rounded-xl p-5">
+              <h3 class="text-sm font-semibold text-t-primary">Machine Learning &amp; NLP Research</h3>
+              <p class="mt-2 text-xs leading-relaxed text-t-secondary sm:text-sm">
+                Springer LNCS published stress detection research, LSTM models, MNIST OCR (95.8% accuracy), and OpenAI APIs.
+              </p>
+            </div>
+            <div class="interactive-card rounded-xl p-5">
+              <h3 class="text-sm font-semibold text-t-primary">Security &amp; Automation Tooling</h3>
+              <p class="mt-2 text-xs leading-relaxed text-t-secondary sm:text-sm">
+                PhotoShield privacy utility, Security Log Analyzer, encryption systems, and Python desktop RPA automation.
+              </p>
+            </div>
+            <div class="interactive-card rounded-xl p-5">
+              <h3 class="text-sm font-semibold text-t-primary">Competitive Programming</h3>
+              <p class="mt-2 text-xs leading-relaxed text-t-secondary sm:text-sm">
+                CodeChef Diamond Badge with 1,800+ problems solved and strong C/C++ algorithmic foundations —
+                <a href="https://www.codechef.com/users/aroul_be24" target="_blank" rel="noopener noreferrer" class="font-mono text-t-accent underline underline-offset-2">aroul_be24 ↗</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. TOOLS SECTION ("Tools I reach for" — INTERACTIVE SKILL HIGHLIGHTER)-->
+    <!-- ===================================================================== -->
+    <section id="tools" class="no-print reveal scroll-mt-16 border-b theme-border">
+      <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+        <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight text-t-primary sm:text-3xl">
+              Tools I reach for
+            </h2>
+            <p class="mt-1.5 text-xs text-t-secondary sm:text-sm">
+              Click any skill pill to highlight matching projects and jump straight to them.
+            </p>
+          </div>
+          <button
+            id="clearSkillFilterBtn"
+            type="button"
+            class="hidden rounded-md border px-3 py-1 font-mono text-xs text-t-accent transition hover:opacity-80"
+            style="background-color: var(--accent-soft); border-color: var(--accent-border);"
+          >
+            Clear skill highlight ✕
+          </button>
+        </div>
+
+        <div id="toolsGrid" class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. INTERACTIVE RESUME SECTION (#resume)                               -->
+    <!-- ===================================================================== -->
+    <section id="resume" class="reveal scroll-mt-16 border-b theme-border">
+      <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+        <div class="no-print mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight text-t-primary sm:text-3xl">
+              Resume — Read &amp; Download
+            </h2>
+            <p class="mt-1.5 text-xs text-t-secondary sm:text-sm">
+              Read directly in-page, download the PDF, or print/save a clean formatted copy.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a
+              href="./Aarpit-Resume.pdf"
+              download="Aarpit-Resume.pdf"
+              class="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 font-mono text-xs font-semibold text-white transition hover:opacity-90"
+              style="background-color: var(--accent);"
+            >
+              Download PDF ↓
+            </a>
+            <button
+              id="btnPrintResume"
+              type="button"
+              class="rounded-lg border px-4 py-2 font-mono text-xs font-medium text-t-primary transition hover:border-blue-500/60"
+              style="background-color: var(--bg-surface); border-color: var(--border-hairline);"
+            >
+              Print / Save PDF
+            </button>
+            <button
+              id="btnToggleResume"
+              type="button"
+              aria-expanded="true"
+              class="inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 font-mono text-xs text-t-secondary transition hover:text-t-primary"
+              style="background-color: var(--bg-surface); border-color: var(--border-hairline);"
+            >
+              <span id="resumeToggleText">Collapse Full Resume</span>
+              <svg id="resumeToggleIcon" class="h-3.5 w-3.5 rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="resumeWrapper" data-open="true">
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <div id="resumeDocument" class="interactive-card rounded-xl p-6 sm:p-10">
+                <!-- Header -->
+                <div class="flex flex-wrap items-start justify-between gap-4 border-b pb-6 theme-border">
+                  <div>
+                    <h3 class="text-2xl font-bold tracking-tight text-t-primary">Aarpit Kumar Roul</h3>
+                    <p class="mt-1 font-mono text-xs text-t-secondary">
+                      B.Tech Computer Science &amp; Engineering · Thapar Institute of Engineering &amp; Technology · Patiala, India
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-t-secondary">
+                    <span>+91 70098 81866</span>
+                    <a href="mailto:aarpitroul@gmail.com" class="text-t-accent hover:underline">aarpitroul@gmail.com</a>
+                    <a href="https://www.linkedin.com/in/aarpit-kumar" target="_blank" rel="noopener noreferrer" class="text-t-accent hover:underline">LinkedIn</a>
+                    <a href="https://github.com/Techno-ProCoder" target="_blank" rel="noopener noreferrer" class="text-t-accent hover:underline">GitHub</a>
+                    <a href="https://www.codechef.com/users/aroul_be24" target="_blank" rel="noopener noreferrer" class="text-t-accent hover:underline">CodeChef</a>
+                  </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="mt-6">
+                  <h4 class="font-mono text-[11px] font-semibold uppercase tracking-widest text-t-accent">Summary</h4>
+                  <p class="mt-2 text-sm leading-relaxed text-t-secondary">
+                    Third-year Computer Science undergraduate at Thapar Institute of Engineering &amp; Technology (9.15 CGPA), skilled in Full-Stack Development, SQL, Python, Data &amp; Business Analytics, Databases, and Machine Learning. Published researcher at Springer LNCS (ICDCIT 2026) and CodeChef Diamond Badge holder (1,800+ problems solved).
+                  </p>
+                </div>
+
+                <!-- Education -->
+                <div class="mt-6 border-t pt-5 theme-border">
+                  <h4 class="font-mono text-[11px] font-semibold uppercase tracking-widest text-t-accent">Education</h4>
+                  <div class="mt-2 flex flex-wrap items-baseline justify-between gap-2">
+                    <div class="text-sm font-semibold text-t-primary">
+                      Thapar Institute of Engineering &amp; Technology — B.Tech in Computer Science
+                    </div>
+                    <div class="font-mono text-xs text-t-muted">Aug 2024 – Present · Patiala, India</div>
+                  </div>
+                  <p class="mt-1 font-mono text-xs text-t-primary">CGPA: 9.15</p>
+                  <p class="mt-1.5 text-xs leading-relaxed text-t-secondary">
+                    <span class="font-semibold text-t-primary">Coursework:</span> Data Structures, Algorithms, Databases, Operating Systems, Machine Learning, Computer Networks, Artificial Intelligence, Object-Oriented Programming.
+                  </p>
+                </div>
+
+                <!-- Publication -->
+                <div class="mt-6 border-t pt-5 theme-border">
+                  <h4 class="font-mono text-[11px] font-semibold uppercase tracking-widest text-t-accent">Research Publication</h4>
+                  <div class="mt-2 flex flex-wrap items-baseline justify-between gap-2">
+                    <div class="text-sm font-semibold text-t-primary">
+                      Fusing Personality Profiles and Social Media Insights for Stress Detection
+                    </div>
+                    <div class="font-mono text-xs text-t-muted">Jan 16, 2026</div>
+                  </div>
+                  <p class="mt-1 text-xs text-t-secondary">
+                    22nd International Conference on Distributed Computing and Intelligent Technology (ICDCIT 2026) – Springer (LNCS) ·
+                    <a href="https://doi.org/10.1007/978-3-032-16632-6_33" target="_blank" rel="noopener noreferrer" class="font-mono text-t-accent hover:underline">doi.org/10.1007/978-3-032-16632-6_33 ↗</a>
+                  </p>
+                </div>
+
+                <!-- Key Projects -->
+                <div class="mt-6 border-t pt-5 theme-border">
+                  <h4 class="font-mono text-[11px] font-semibold uppercase tracking-widest text-t-accent">Key Projects (10)</h4>
+                  <ul class="mt-2.5 grid grid-cols-1 gap-2 text-xs leading-relaxed text-t-secondary md:grid-cols-2 md:gap-x-8">
+                    <li><span class="font-semibold text-t-primary">Automod CRM:</span> Multi-tenant 10-tier RBAC automotive CRM &amp; PWA (React 18, Node.js, Express, PostgreSQL, JWT).</li>
+                    <li><span class="font-semibold text-t-primary">RoomEase DBMS:</span> Normalized 3NF PostgreSQL &amp; PL/pgSQL database with triggers &amp; stored procedures.</li>
+                    <li><span class="font-semibold text-t-primary">Real-Time Banking Transaction System:</span> Relational SQL engine for deposits, withdrawals &amp; ACID transfers.</li>
+                    <li><span class="font-semibold text-t-primary">PhotoShield:</span> Privacy-focused image security tool safeguarding personal photos against metadata leaks.</li>
+                    <li><span class="font-semibold text-t-primary">Security Log Analyzer:</span> Automated log parsing &amp; auditing utility flagging anomalies &amp; intrusion patterns.</li>
+                    <li><span class="font-semibold text-t-primary">Secure Network Configuration:</span> Custom encryption &amp; decryption workflow for secure data exchange.</li>
+                    <li><span class="font-semibold text-t-primary">Handwritten Text Recognition (MNIST OCR):</span> Benchmarked ML models achieving 95.8% best accuracy.</li>
+                    <li><span class="font-semibold text-t-primary">Jarvis – AI Voice Assistant:</span> Python desktop voice assistant with OpenAI API, SpeechRecognition &amp; gTTS.</li>
+                    <li><span class="font-semibold text-t-primary">AI Chat Auto-Reply Bot:</span> Intelligent desktop chat automation via Python, PyAutoGUI &amp; OpenAI API.</li>
+                    <li><span class="font-semibold text-t-primary">Mobile App (Flutter &amp; SQL):</span> Cross-platform Flutter client backed by secure SQL storage &amp; authentication.</li>
+                  </ul>
+                </div>
+
+                <!-- Skills & Certifications -->
+                <div class="mt-6 grid grid-cols-1 gap-6 border-t pt-5 theme-border md:grid-cols-2">
+                  <div>
+                    <h4 class="font-mono text-[11px] font-semibold uppercase tracking-widest text-t-accent">Technical Skills</h4>
+                    <div class="mt-2 space-y-1.5 text-xs text-t-secondary">
+                      <p><span class="font-semibold text-t-primary">Languages:</span> C, C++, Python, Java, JavaScript, SQL, R, HTML/CSS</p>
+                      <p><span class="font-semibold text-t-primary">Data &amp; Analytics:</span> Pandas, NumPy, Excel, Power BI, DAX, EDA, VBA</p>
+                      <p><span class="font-semibold text-t-primary">Backend &amp; DB:</span> Node.js, Express, PostgreSQL, OracleDB, PL/pgSQL, JWT, RBAC</p>
+                      <p><span class="font-semibold text-t-primary">Frontend &amp; Mobile:</span> React 18, Vite, Tailwind CSS, PWA, Flutter</p>
+                      <p><span class="font-semibold text-t-primary">AI, ML &amp; Tools:</span> Scikit-learn, OpenAI API, LSTM, Git, GitHub, Linux, VS Code, Colab, MATLAB</p>
+                    </div>
+                  </div>
+                  <div>
+                    <h4 class="font-mono text-[11px] font-semibold uppercase tracking-widest text-t-accent">Certifications &amp; Achievements</h4>
+                    <ul class="mt-2 space-y-2 text-xs text-t-secondary">
+                      <li>
+                        <span class="font-semibold text-t-primary">CodeChef Diamond Badge (1,800+ Problems Solved, 2026)</span> —
+                        <a href="https://www.codechef.com/users/aroul_be24" target="_blank" rel="noopener noreferrer" class="font-mono text-t-accent hover:underline">aroul_be24 ↗</a>
+                      </li>
+                      <li>
+                        <span class="font-semibold text-t-primary">Google Gemini Certified University Student (2025)</span> — Verified generative AI &amp; Gemini proficiency.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 9. FOOTER & CONTACT SECTION (#contact)                                -->
+  <!-- ===================================================================== -->
+  <footer id="contact" class="no-print scroll-mt-16">
+    <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+        <!-- Left Column -->
+        <div class="lg:col-span-5">
+          <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-t-primary sm:text-4xl">
+            Open to roles &amp; collaborations.<br />Write to me.
+          </h2>
+          <p class="mt-4 text-sm text-t-muted">Based in Patiala, India</p>
+
+          <!-- Click-to-copy Email + Phone -->
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href="mailto:aarpitroul@gmail.com"
+              class="font-mono text-sm font-medium text-t-primary underline underline-offset-4 transition hover:text-t-accent sm:text-base"
+            >
+              aarpitroul@gmail.com
+            </a>
+            <button
+              type="button"
+              class="copy-email-trigger rounded-md border px-2.5 py-1 font-mono text-xs text-t-secondary transition hover:border-blue-500/60 hover:text-t-primary"
+              style="background-color: var(--bg-surface); border-color: var(--border-hairline);"
+            >
+              Copy
+            </button>
+          </div>
+          <p class="mt-2 font-mono text-xs text-t-secondary">+91 70098 81866</p>
+
+          <!-- Profile Links -->
+          <div class="mt-7 flex flex-wrap items-center gap-5 text-xs font-medium text-t-secondary">
+            <a href="https://www.linkedin.com/in/aarpit-kumar" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 transition hover:text-t-primary">LinkedIn</a>
+            <a href="https://github.com/Techno-ProCoder" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 transition hover:text-t-primary">GitHub</a>
+            <a href="https://www.codechef.com/users/aroul_be24" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 transition hover:text-t-primary">CodeChef</a>
+            <a href="https://doi.org/10.1007/978-3-032-16632-6_33" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 transition hover:text-t-primary">Springer DOI</a>
+          </div>
+        </div>
+
+        <!-- Right Column: Structured Summary Rows -->
+        <div class="lg:col-span-7">
+          <dl class="divide-y border-y theme-border" style="border-color: var(--border-hairline);">
+            <div class="grid grid-cols-1 gap-1.5 py-4 sm:grid-cols-12 sm:gap-4" style="border-color: var(--border-hairline);">
+              <dt class="font-mono text-xs font-medium text-t-muted sm:col-span-3">Studying</dt>
+              <dd class="text-sm text-t-secondary sm:col-span-9">
+                B.Tech CSE, Thapar Institute of Engineering &amp; Technology, 2024–2028, 9.15 CGPA
+              </dd>
+            </div>
+            <div class="grid grid-cols-1 gap-1.5 py-4 sm:grid-cols-12 sm:gap-4" style="border-color: var(--border-hairline);">
+              <dt class="font-mono text-xs font-medium text-t-muted sm:col-span-3">Published</dt>
+              <dd class="text-sm text-t-secondary sm:col-span-9">
+                ICDCIT 2026 – Springer (LNCS) · Stress Detection via Personality &amp; Social Media
+              </dd>
+            </div>
+            <div class="grid grid-cols-1 gap-1.5 py-4 sm:grid-cols-12 sm:gap-4" style="border-color: var(--border-hairline);">
+              <dt class="font-mono text-xs font-medium text-t-muted sm:col-span-3">Competitive</dt>
+              <dd class="text-sm text-t-secondary sm:col-span-9">
+                CodeChef Diamond Badge, 1,800+ solved
+                (<a href="https://www.codechef.com/users/aroul_be24" target="_blank" rel="noopener noreferrer" class="font-mono text-t-accent hover:underline">aroul_be24</a>)
+              </dd>
+            </div>
+            <div class="grid grid-cols-1 gap-1.5 py-4 sm:grid-cols-12 sm:gap-4" style="border-color: var(--border-hairline);">
+              <dt class="font-mono text-xs font-medium text-t-muted sm:col-span-3">Certified</dt>
+              <dd class="text-sm text-t-secondary sm:col-span-9">
+                Google Gemini Certified University Student (2025)
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="mt-14 flex flex-wrap items-center justify-between gap-4 border-t pt-6 font-mono text-[11px] text-t-muted theme-border">
+        <span>© 2026 Aarpit Kumar Roul</span>
+        <span>Press <kbd class="rounded border px-1.5 py-0.5 theme-border">T</kbd> for theme · <kbd class="rounded border px-1.5 py-0.5 theme-border">⌘K</kbd> for commands · <kbd class="rounded border px-1.5 py-0.5 theme-border">&gt;_</kbd> for terminal</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- COMMAND PALETTE MODAL (Ctrl+K / Cmd+K)                                -->
+  <!-- ===================================================================== -->
+  <div
+    id="cmdModal"
+    class="no-print fixed inset-0 z-[80] hidden items-start justify-center bg-black/60 px-4 pt-20 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Command Palette"
+  >
+    <div
+      class="w-full max-w-lg overflow-hidden rounded-xl border shadow-2xl"
+      style="background-color: var(--bg-surface); border-color: var(--border-strong);"
+    >
+      <div class="flex items-center gap-3 border-b px-4 py-3 theme-border">
+        <span class="font-mono text-xs text-t-accent">⌘K</span>
+        <input
+          id="cmdInput"
+          type="text"
+          placeholder="Type a command or search sections..."
+          autocomplete="off"
+          class="w-full bg-transparent text-sm text-t-primary placeholder:text-t-muted focus:outline-none"
+        />
+        <button
+          id="cmdCloseBtn"
+          type="button"
+          class="rounded border px-1.5 py-0.5 font-mono text-[10px] text-t-muted hover:text-t-primary theme-border"
+        >
+          ESC
+        </button>
+      </div>
+      <div id="cmdList" class="code-scroll max-h-72 overflow-y-auto p-2"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING PLAYFUL MINI DEVELOPER TERMINAL (>_)                         -->
+  <!-- ===================================================================== -->
+  <button
+    id="terminalFab"
+    type="button"
+    title="Open Mini Developer Terminal"
+    aria-label="Open Mini Developer Terminal"
+    class="no-print fixed bottom-5 right-5 z-[70] flex h-12 w-12 items-center justify-center rounded-full border font-mono text-sm font-bold text-white shadow-xl transition hover:scale-110 active:scale-95"
+    style="background: linear-gradient(135deg, var(--accent), var(--accent-cyan)); border-color: rgba(255,255,255,0.2);"
+  >
+    &gt;_
+  </button>
+
+  <div
+    id="terminalWidget"
+    class="no-print fixed bottom-20 right-5 z-[75] hidden w-[min(92vw,400px)] overflow-hidden rounded-xl border shadow-2xl"
+    style="background-color: var(--bg-surface); border-color: var(--border-strong);"
+  >
+    <!-- Terminal Header -->
+    <div class="flex items-center justify-between border-b px-3.5 py-2.5 theme-elevated">
+      <div class="flex items-center gap-2">
+        <span class="h-2.5 w-2.5 rounded-full bg-rose-500"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+        <span class="ml-1.5 font-mono text-[11px] font-medium text-t-secondary">aarpit@thapar:~</span>
+      </div>
+      <button
+        id="terminalCloseBtn"
+        type="button"
+        class="rounded px-1.5 py-0.5 font-mono text-xs text-t-muted transition hover:text-t-primary"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Output Area -->
+    <div id="terminalOutput" class="code-scroll h-56 overflow-y-auto p-3.5 font-mono text-xs leading-relaxed text-t-secondary">
+      <div class="text-t-accent">Welcome to Aarpit's interactive shell.</div>
+      <div class="mt-1">Type <span class="text-t-primary font-semibold">help</span> to see available commands.</div>
+    </div>
+
+    <!-- Input Line -->
+    <form id="terminalForm" class="flex items-center gap-2 border-t px-3.5 py-2.5 theme-border">
+      <span class="font-mono text-xs font-semibold text-t-accent">aarpit@thapar:~$</span>
+      <input
+        id="terminalInput"
+        type="text"
+        autocomplete="off"
+        placeholder="whoami, stats, coffee..."
+        class="w-full bg-transparent font-mono text-xs text-t-primary placeholder:text-t-muted focus:outline-none"
+      />
+    </form>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE JAVASCRIPT ENGINE                                         -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         0. UTILITIES: TOAST & CONFETTI BURST
+         ------------------------------------------------------------------- */
+      const toastEl = document.getElementById('toastBanner');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-6');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-6');
+        }, 2300);
+      }
+
+      function spawnConfetti(originX, originY, count = 28) {
+        const colors = ['#3b82f6', '#06b6d4', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899'];
+        const cx = originX ?? window.innerWidth / 2;
+        const cy = originY ?? window.innerHeight / 2;
+
+        for (let i = 0; i < count; i++) {
+          const piece = document.createElement('div');
+          piece.className = 'confetti-piece';
+          const size = 5 + Math.random() * 5;
+          piece.style.width = `${size}px`;
+          piece.style.height = `${size * 0.6}px`;
+          piece.style.backgroundColor = colors[i % colors.length];
+          piece.style.left = `${cx}px`;
+          piece.style.top = `${cy}px`;
+          document.body.appendChild(piece);
+
+          const angle = Math.random() * Math.PI * 2;
+          const velocity = 3 + Math.random() * 7;
+          let vx = Math.cos(angle) * velocity;
+          let vy = Math.sin(angle) * velocity - 3;
+          let x = 0;
+          let y = 0;
+          let rot = Math.random() * 360;
+          let opacity = 1;
+
+          function tick() {
+            x += vx;
+            y += vy;
+            vy += 0.22;
+            rot += 8;
+            opacity -= 0.018;
+            piece.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg)`;
+            piece.style.opacity = String(Math.max(opacity, 0));
+            if (opacity > 0) {
+              requestAnimationFrame(tick);
+            } else {
+              piece.remove();
+            }
+          }
+          requestAnimationFrame(tick);
+        }
+      }
+
+      function copyEmailWithSparkle(e) {
+        const email = 'aarpitroul@gmail.com';
+        const temp = document.createElement('textarea');
+        temp.value = email;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast('Email copied: aarpitroul@gmail.com');
+          const x = e && e.clientX ? e.clientX : window.innerWidth / 2;
+          const y = e && e.clientY ? e.clientY : window.innerHeight / 3;
+          spawnConfetti(x, y, 24);
+        } catch (err) {
+          showToast('Copy failed — use aarpitroul@gmail.com');
+        } finally {
+          document.body.removeChild(temp);
+        }
+      }
+
+      document.querySelectorAll('.copy-email-trigger').forEach((btn) => {
+        btn.addEventListener('click', copyEmailWithSparkle);
+      });
+
+      /* -------------------------------------------------------------------
+         1. ONE-CLICK LIGHT / DARK THEME SYSTEM (LOCALSTORAGE + SHORTCUT 'T')
+         ------------------------------------------------------------------- */
+      const rootEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeToggleBtnMobile = document.getElementById('themeToggleBtnMobile');
+      const mobileThemeEmoji = document.getElementById('mobileThemeEmoji');
+
+      function getCurrentTheme() {
+        return rootEl.getAttribute('data-theme') || 'dark';
+      }
+
+      function applyTheme(theme, notify = false) {
+        rootEl.setAttribute('data-theme', theme);
+        try {
+          localStorage.setItem('aarpit-theme', theme);
+        } catch (_) {}
+        if (mobileThemeEmoji) {
+          mobileThemeEmoji.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+        if (notify) {
+          showToast(theme === 'dark' ? 'Switched to Dark Mode' : 'Switched to Light Mode');
+        }
+      }
+
+      function toggleTheme(notify = true) {
+        const next = getCurrentTheme() === 'dark' ? 'light' : 'dark';
+        applyTheme(next, notify);
+      }
+
+      // Initialize saved theme (default dark)
+      let savedTheme = 'dark';
+      try {
+        savedTheme = localStorage.getItem('aarpit-theme') || 'dark';
+      } catch (_) {}
+      applyTheme(savedTheme, false);
+
+      themeToggleBtn?.addEventListener('click', () => toggleTheme(true));
+      themeToggleBtnMobile?.addEventListener('click', () => toggleTheme(true));
+
+      /* -------------------------------------------------------------------
+         2. MOBILE NAV + SCROLL PROGRESS BAR + SCROLL REVEAL + COUNT-UP
+         ------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn?.addEventListener('click', () => {
+        const hidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!hidden));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      const scrollProgressEl = document.getElementById('scrollProgress');
+      window.addEventListener('scroll', () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+        scrollProgressEl.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      }, { passive: true });
+
+      // Scroll Reveal Observer
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      // Animated Count-Up Stats
+      let statsAnimated = false;
+      const statsObserver = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && !statsAnimated) {
+          statsAnimated = true;
+          document.querySelectorAll('.count-up').forEach((el) => {
+            const target = parseFloat(el.dataset.target);
+            const decimals = parseInt(el.dataset.decimals || '0', 10);
+            const suffix = el.dataset.suffix || '';
+            const duration = 900;
+            const start = performance.now();
+
+            function update(now) {
+              const progress = Math.min((now - start) / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const val = target * eased;
+              const formatted = decimals > 0
+                ? val.toFixed(decimals)
+                : Math.round(val).toLocaleString('en-US');
+              el.textContent = formatted + suffix;
+              if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+          });
+        }
+      }, { threshold: 0.3 });
+      const statsBarEl = document.getElementById('statsBar');
+      if (statsBarEl) statsObserver.observe(statsBarEl);
+
+      /* -------------------------------------------------------------------
+         3. MOUSE-REACTIVE HERO CANVAS WITH CLICK RIPPLES & MATRIX BOOST
+         ------------------------------------------------------------------- */
+      const heroSection = document.getElementById('heroSection');
+      const canvas = document.getElementById('matrixCanvas');
+      let matrixBoostUntil = 0;
+
+      if (canvas && heroSection) {
+        const ctx = canvas.getContext('2d');
+        const tokens = [
+          '0x1A', '0xF4', '0101', '1010', 'SELECT', 'JOIN', 'RBAC', '95.8%',
+          'LNCS', 'JWT', '3NF', 'ACID', 'PGSQL', 'UUID', 'TIER0', 'ASYNC',
+          'WHERE', 'INDEX', '1800+', '9.15', 'LSTM', 'OCR', 'SHA256'
+        ];
+
+        const cellW = 60;
+        const cellH = 28;
+        let cols = 0;
+        let rows = 0;
+        let grid = [];
+        let ripples = [];
+        let particles = [];
+        const mouse = { x: -9999, y: -9999, active: false };
+
+        function initCanvas() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = heroSection.clientWidth;
+          const h = heroSection.clientHeight;
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+          canvas.style.width = `${w}px`;
+          canvas.style.height = `${h}px`;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          cols = Math.ceil(w / cellW) + 2;
+          rows = Math.ceil(h / cellH) + 2;
+          grid = [];
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              grid.push({
+                x: c * cellW,
+                y: r * cellH,
+                text: tokens[(r * 5 + c * 11) % tokens.length],
+                phase: Math.random() * Math.PI * 2,
+                highlight: Math.random() > 0.84,
+              });
+            }
+          }
+        }
+
+        heroSection.addEventListener('mousemove', (e) => {
+          const rect = heroSection.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left;
+          mouse.y = e.clientY - rect.top;
+          mouse.active = true;
+        });
+
+        heroSection.addEventListener('mouseleave', () => {
+          mouse.active = false;
+        });
+
+        heroSection.addEventListener('click', (e) => {
+          if (e.target.closest('a, button')) return;
+          const rect = heroSection.getBoundingClientRect();
+          const cx = e.clientX - rect.left;
+          const cy = e.clientY - rect.top;
+          ripples.push({ x: cx, y: cy, r: 8, maxR: 170, alpha: 0.75 });
+          for (let i = 0; i < 10; i++) {
+            const angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.4;
+            const speed = 1.6 + Math.random() * 2.4;
+            particles.push({
+              x: cx,
+              y: cy,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              text: tokens[Math.floor(Math.random() * tokens.length)],
+              alpha: 0.95,
+            });
+          }
+        });
+
+        let driftY = 0;
+        function renderMatrix(now) {
+          const w = heroSection.clientWidth;
+          const h = heroSection.clientHeight;
+          const isDark = getCurrentTheme() === 'dark';
+          const boosted = now < matrixBoostUntil;
+
+          ctx.clearRect(0, 0, w, h);
+          driftY = (driftY + (boosted ? 0.65 : 0.16)) % cellH;
+
+          // Draw drifting glyphs
+          for (let i = 0; i < grid.length; i++) {
+            const cell = grid[i];
+            const drawY = ((cell.y + driftY) % (rows * cellH)) - cellH;
+            const xRatio = cell.x / Math.max(w, 1);
+            if (xRatio < 0.2 && !mouse.active) continue;
+
+            const dx = cell.x - mouse.x;
+            const dy = drawY - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            const nearMouse = mouse.active && dist < 130;
+
+            const pulse = 0.5 + 0.5 * Math.sin(now * 0.0014 + cell.phase);
+            let alpha = cell.highlight ? 0.24 + pulse * 0.22 : 0.08 + pulse * 0.09;
+            if (boosted) alpha = Math.min(alpha * 1.9, 0.75);
+
+            let fontSize = 11;
+            if (nearMouse) {
+              const factor = 1 - dist / 130;
+              fontSize = 11 + factor * 4.5;
+              alpha = Math.min(alpha + factor * 0.65, 0.95);
+            }
+
+            if (Math.random() < (boosted ? 0.015 : 0.0009)) {
+              cell.text = tokens[Math.floor(Math.random() * tokens.length)];
+            }
+
+            ctx.font = `${nearMouse ? '600' : '500'} ${fontSize.toFixed(1)}px "JetBrains Mono", monospace`;
+            ctx.textBaseline = 'middle';
+
+            if (nearMouse) {
+              ctx.fillStyle = isDark
+                ? `rgba(6, 182, 212, ${alpha.toFixed(3)})`
+                : `rgba(37, 99, 235, ${alpha.toFixed(3)})`;
+            } else {
+              ctx.fillStyle = isDark
+                ? `rgba(59, 130, 246, ${alpha.toFixed(3)})`
+                : `rgba(37, 99, 235, ${(alpha * 0.85).toFixed(3)})`;
+            }
+
+            ctx.fillText(cell.text, cell.x, drawY);
+          }
+
+          // Draw click ripples
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            const rp = ripples[i];
+            rp.r += 4.2;
+            rp.alpha -= 0.018;
+            if (rp.alpha <= 0) {
+              ripples.splice(i, 1);
+              continue;
+            }
+            ctx.beginPath();
+            ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+            ctx.strokeStyle = isDark
+              ? `rgba(6, 182, 212, ${rp.alpha.toFixed(3)})`
+              : `rgba(37, 99, 235, ${rp.alpha.toFixed(3)})`;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+
+          // Draw click code particles
+          ctx.font = '600 11px "JetBrains Mono", monospace';
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.alpha -= 0.022;
+            if (p.alpha <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+            ctx.fillStyle = isDark
+              ? `rgba(96, 165, 250, ${p.alpha.toFixed(3)})`
+              : `rgba(37, 99, 235, ${p.alpha.toFixed(3)})`;
+            ctx.fillText(p.text, p.x, p.y);
+          }
+
+          requestAnimationFrame(renderMatrix);
+        }
+
+        initCanvas();
+        requestAnimationFrame(renderMatrix);
+        window.addEventListener('resize', initCanvas);
+      }
+
+      /* -------------------------------------------------------------------
+         4. INTERACTIVE AUTOMOD CRM 10-TIER RBAC SIMULATOR
+         ------------------------------------------------------------------- */
+      const ROLES = [
+        { id: 'tier0', label: 'Tier 0 · Platform Admin', company: 'cmp_global_all', branch: 'all_branches' },
+        { id: 'tier1', label: 'Tier 1 · Company Admin', company: 'cmp_7b3c91a4', branch: 'loc_patiala_01' },
+        { id: 'tier1A', label: 'Tier 1A · Approver', company: 'cmp_7b3c91a4', branch: 'loc_patiala_01' },
+        { id: 'tier3', label: 'Tier 3 · Store Manager', company: 'cmp_7b3c91a4', branch: 'loc_patiala_01' },
+        { id: 'tier5', label: 'Tier 5 · Technician', company: 'cmp_7b3c91a4', branch: 'loc_patiala_01' },
+        { id: 'tier6', label: 'Tier 6 · Warehouse', company: 'cmp_7b3c91a4', branch: 'loc_wh_central' },
+        { id: 'tier8', label: 'Tier 8 · Driver', company: 'cmp_7b3c91a4', branch: 'loc_patiala_01' },
+      ];
+
+      const ENDPOINTS = [
+        {
+          id: 'companies',
+          method: 'GET',
+          path: '/api/tier0/companies',
+          allowed: ['tier0'],
+          permission: 'platform.companies.read',
+          sql: 'SELECT id, name, active_branches FROM companies ORDER BY created_at DESC;',
+        },
+        {
+          id: 'assign',
+          method: 'POST',
+          path: '/api/jobs/assign',
+          allowed: ['tier0', 'tier1', 'tier3'],
+          permission: 'jobs.bay.assign',
+          sql: 'UPDATE jobs SET assigned_staff_id = $1, bay_id = $2 WHERE id = $3 AND company_id = $4;',
+        },
+        {
+          id: 'deduct',
+          method: 'PATCH',
+          path: '/api/inventory/deduct',
+          allowed: ['tier0', 'tier1', 'tier1A', 'tier3', 'tier6'],
+          permission: 'inventory.stock.deduct',
+          sql: 'UPDATE stock SET qty = qty - $1 WHERE sku_id = $2 AND company_id = $3 AND qty >= $1;',
+        },
+        {
+          id: 'pdf',
+          method: 'POST',
+          path: '/api/invoices/pdf',
+          allowed: ['tier0', 'tier1', 'tier3'],
+          permission: 'billing.invoice.generate',
+          sql: 'INSERT INTO invoice_pdfs (invoice_id, company_id, total_amt) VALUES ($1, $2, $3) RETURNING url;',
+        },
+        {
+          id: 'driving',
+          method: 'GET',
+          path: '/api/tier8/driving-jobs',
+          allowed: ['tier0', 'tier1', 'tier3', 'tier8'],
+          permission: 'driver.jobs.read',
+          sql: 'SELECT id, vehicle_plate, pickup_eta FROM jobs WHERE company_id = $1 AND driver_id = $2;',
+        },
+      ];
+
+      let currentRole = ROLES[1];
+      let currentEndpoint = ENDPOINTS[1];
+      let auditLog = [];
+      let autoDemoTimer = null;
+
+      const roleSelectorEl = document.getElementById('roleSelector');
+      const endpointSelectorEl = document.getElementById('endpointSelector');
+      const httpBadgeEl = document.getElementById('httpBadge');
+      const latencyBadgeEl = document.getElementById('latencyBadge');
+      const actorMetaEl = document.getElementById('actorMeta');
+      const middlewareTraceEl = document.getElementById('middlewareTrace');
+      const simJsonOutputEl = document.getElementById('simJsonOutput');
+      const logCountEl = document.getElementById('logCount');
+      const btnAutoDemo = document.getElementById('btnAutoDemo');
+      const btnResetSim = document.getElementById('btnResetSim');
+
+      function evaluateRequest() {
+        const ok = currentEndpoint.allowed.includes(currentRole.id);
+        const latency = Math.floor(8 + Math.random() * 19);
+
+        // Status badge
+        httpBadgeEl.textContent = ok ? '200 OK' : '403 FORBIDDEN';
+        httpBadgeEl.style.backgroundColor = ok ? 'var(--success-bg)' : 'var(--danger-bg)';
+        httpBadgeEl.style.color = ok ? 'var(--success-text)' : 'var(--danger-text)';
+        httpBadgeEl.style.border = `1px solid ${ok ? 'var(--success-border)' : 'var(--danger-border)'}`;
+
+        latencyBadgeEl.textContent = `${latency} ms`;
+        actorMetaEl.textContent = `${currentRole.id} · ${currentRole.company}`;
+
+        // Middleware trace cards
+        const steps = [
+          { name: 'authenticateToken', status: 'PASS', ok: true },
+          { name: 'requireTier()', status: ok ? 'PASS' : 'DENY', ok },
+          { name: 'requirePermission', status: ok ? 'PASS' : 'SKIPPED', ok, skipped: !ok },
+        ];
+
+        middlewareTraceEl.innerHTML = steps.map((s) => {
+          const color = s.skipped ? 'var(--text-muted)' : (s.ok ? 'var(--success-text)' : 'var(--danger-text)');
+          const bg = s.skipped ? 'transparent' : (s.ok ? 'var(--success-bg)' : 'var(--danger-bg)');
+          const border = s.skipped ? 'var(--border-hairline)' : (s.ok ? 'var(--success-border)' : 'var(--danger-border)');
+          return `
+            <div class="flex items-center justify-between rounded-md border px-2.5 py-2 font-mono text-[11px]" style="background-color:${bg}; border-color:${border};">
+              <span class="truncate text-t-primary">${s.name}</span>
+              <span class="ml-2 font-bold" style="color:${color};">${s.status}</span>
+            </div>
+          `;
+        }).join('');
+
+        // Append to audit log
+        const entry = ok
+          ? {
+              ts: new Date().toLocaleTimeString(),
+              status: 200,
+              actor: currentRole.id,
+              route: `${currentEndpoint.method} ${currentEndpoint.path}`,
+              permission: currentEndpoint.permission,
+              tenantScope: { company_id: currentRole.company, branch_id: currentRole.branch },
+              sqlExecuted: currentEndpoint.sql,
+            }
+          : {
+              ts: new Date().toLocaleTimeString(),
+              status: 403,
+              actor: currentRole.id,
+              route: `${currentEndpoint.method} ${currentEndpoint.path}`,
+              error: `Role '${currentRole.id}' lacks '${currentEndpoint.permission}'`,
+              allowedTiers: currentEndpoint.allowed,
+              sqlExecuted: false,
+            };
+
+        auditLog.unshift(entry);
+        if (auditLog.length > 5) auditLog.pop();
+        logCountEl.textContent = `${auditLog.length} event${auditLog.length === 1 ? '' : 's'}`;
+        simJsonOutputEl.textContent = JSON.stringify(auditLog[0], null, 2);
+      }
+
+      function renderSimControls() {
+        roleSelectorEl.innerHTML = '';
+        ROLES.forEach((role) => {
+          const active = role.id === currentRole.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'rounded-md border px-2.5 py-1.5 font-mono text-[11px] transition';
+          btn.style.backgroundColor = active ? 'var(--accent-soft)' : 'var(--bg-elevated)';
+          btn.style.borderColor = active ? 'var(--accent)' : 'var(--border-hairline)';
+          btn.style.color = active ? 'var(--accent-text)' : 'var(--text-secondary)';
+          btn.style.fontWeight = active ? '600' : '400';
+          btn.textContent = role.label;
+          btn.addEventListener('click', () => {
+            stopAutoDemo();
+            currentRole = role;
+            renderSimControls();
+            evaluateRequest();
+          });
+          roleSelectorEl.appendChild(btn);
+        });
+
+        endpointSelectorEl.innerHTML = '';
+        ENDPOINTS.forEach((ep) => {
+          const active = ep.id === currentEndpoint.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'rounded-md border px-2.5 py-1.5 font-mono text-[11px] transition text-left';
+          btn.style.backgroundColor = active ? 'var(--accent-soft)' : 'var(--bg-elevated)';
+          btn.style.borderColor = active ? 'var(--accent)' : 'var(--border-hairline)';
+          btn.style.color = active ? 'var(--accent-text)' : 'var(--text-secondary)';
+          btn.style.fontWeight = active ? '600' : '400';
+          btn.textContent = `${ep.method} ${ep.path}`;
+          btn.addEventListener('click', () => {
+            stopAutoDemo();
+            currentEndpoint = ep;
+            renderSimControls();
+            evaluateRequest();
+          });
+          endpointSelectorEl.appendChild(btn);
+        });
+      }
+
+      function stopAutoDemo() {
+        if (autoDemoTimer) {
+          clearInterval(autoDemoTimer);
+          autoDemoTimer = null;
+          btnAutoDemo.textContent = '▶ Run Auto-Demo';
+        }
+      }
+
+      btnAutoDemo.addEventListener('click', () => {
+        if (autoDemoTimer) {
+          stopAutoDemo();
+          return;
+        }
+        btnAutoDemo.textContent = '⏸ Pause Demo';
+        let idx = 0;
+        const script = [
+          [0, 0], [4, 0], [1, 1], [5, 2], [6, 4], [4, 3],
+        ];
+        autoDemoTimer = setInterval(() => {
+          const [rIdx, eIdx] = script[idx % script.length];
+          currentRole = ROLES[rIdx];
+          currentEndpoint = ENDPOINTS[eIdx];
+          renderSimControls();
+          evaluateRequest();
+          idx++;
+        }, 1300);
+      });
+
+      btnResetSim.addEventListener('click', () => {
+        stopAutoDemo();
+        currentRole = ROLES[1];
+        currentEndpoint = ENDPOINTS[1];
+        auditLog = [];
+        renderSimControls();
+        evaluateRequest();
+      });
+
+      renderSimControls();
+      evaluateRequest();
+
+      /* -------------------------------------------------------------------
+         5. ALL 10 PROJECTS + FILTER TABS + SKILL-TO-PROJECT HIGHLIGHTER
+         ------------------------------------------------------------------- */
+      const PROJECTS = [
+        {
+          title: 'Automod CRM',
+          category: 'Full-Stack & DB',
+          summary: 'Multi-tenant, 10-tier RBAC Automotive CRM & Workshop Operations PWA (116 route modules, 101 controllers, 110+ SQL migrations).',
+          tag: 'Full-Stack · 861 files',
+          url: 'https://github.com/Techno-ProCoder/automod-crm',
+          stack: ['React 18', 'Vite', 'Node.js', 'Express', 'PostgreSQL', 'Tailwind CSS', 'JWT', 'RBAC', 'PWA', 'JavaScript', 'SQL'],
+          detail: 'Centralizes customer & vehicle records, service bay workflows, inventory procurement, itemized PDF invoicing, staff attendance, and internal chat across 10 hierarchical permission tiers with strict company/branch isolation.',
+        },
+        {
+          title: 'RoomEase DBMS',
+          category: 'Full-Stack & DB',
+          summary: 'Normalized 3NF PostgreSQL & PL/pgSQL database system with triggers, stored procedures, and relational constraints.',
+          tag: 'PostgreSQL · PL/pgSQL',
+          url: 'https://github.com/Techno-ProCoder',
+          stack: ['PostgreSQL', 'PL/pgSQL', 'SQL', 'OracleDB'],
+          detail: 'Models 7 interconnected hostel entities in strict 3NF, automating room vacancy checks, occupancy updates, complaint timestamps, and pending fee billing reports directly inside PostgreSQL.',
+        },
+        {
+          title: 'Real-Time Banking Transaction System',
+          category: 'Full-Stack & DB',
+          summary: 'SQL relational database managing deposits, withdrawals, and fund transfers with ACID integrity, joins, subqueries, and normalization (2025).',
+          tag: 'SQL · ACID · 2025',
+          url: 'https://github.com/Techno-ProCoder',
+          stack: ['SQL', 'OracleDB', 'PostgreSQL', 'PL/pgSQL'],
+          detail: 'Enforces strict relational integrity, normalized account schemas, and atomic transaction logic to prevent balance drift across concurrent deposits, withdrawals, and fund transfers.',
+        },
+        {
+          title: 'PhotoShield',
+          category: 'Security & Systems',
+          summary: 'Privacy-focused image security & protection tool designed to safeguard personal photos against unauthorized use and metadata leaks.',
+          tag: 'Privacy & Security',
+          url: 'https://github.com/Techno-ProCoder',
+          stack: ['Python', 'Linux', 'Git', 'GitHub'],
+          detail: 'Sanitizes sensitive EXIF/location metadata and applies protective image processing safeguards so personal photos can be shared safely without exposing device fingerprints or enabling unauthorized tampering.',
+        },
+        {
+          title: 'Security Log Analyzer',
+          category: 'Security & Systems',
+          summary: 'Automated log parsing and security auditing utility that detects anomalies, suspicious patterns, and intrusion indicators.',
+          tag: 'Log Auditing',
+          url: 'https://github.com/Techno-ProCoder',
+          stack: ['Python', 'Linux', 'Pandas', 'EDA'],
+          detail: 'Parses high-volume system and network log streams to surface suspicious IP patterns, repeated authentication failures, and anomalous access spikes in a structured security audit report.',
+        },
+        {
+          title: 'Secure Network Configuration',
+          category: 'Security & Systems',
+          summary: 'Custom encryption and decryption cybersecurity system designed around strict data confidentiality requirements (2025).',
+          tag: 'Cybersecurity · 2025',
+          url: 'https://github.com/Techno-ProCoder',
+          stack: ['Python', 'C', 'C++', 'Linux'],
+          detail: 'Implemented a structured encryption and decryption pipeline tailored to strict confidentiality requirements, protecting payloads in transit across untrusted networks.',
+        },
+        {
+          title: 'Handwritten Text Recognition (MNIST OCR)',
+          category: 'AI & ML',
+          summary: 'Compared multiple ML models across hyperparameter configurations on the MNIST digit dataset, achieving 95.8% best accuracy (2025).',
+          tag: '95.8% Accuracy · 2025',
+          url: 'https://github.com/Techno-ProCoder',
+          stack: ['Python', 'Scikit-learn', 'NumPy', 'Pandas', 'Google Colab', 'Data Visualization', 'EDA'],
+          detail: 'Trained and compared multiple supervised classifiers across tuned hyperparameter configurations on the MNIST dataset, validating precision, recall, and confusion matrices to reach 95.8% accuracy.',
+        },
+        {
+          title: 'Jarvis – AI Voice Assistant',
+          category: 'AI & ML',
+          summary: 'Python desktop voice assistant powered by OpenAI API, SpeechRecognition, and gTTS for hands-free automation.',
+          tag: 'Python · OpenAI',
+          url: 'https://github.com/Techno-ProCoder',
+          stack: ['Python', 'OpenAI API', 'VS Code', 'Git'],
+          detail: 'Listens continuously for the wake word to execute browser navigation, media playback, live news summaries, and conversational Q&A powered by OpenAI with spoken gTTS feedback.',
+        },
+        {
+          title: 'AI Chat Auto-Reply Bot',
+          category: 'Automation & Mobile',
+          summary: 'Intelligent desktop chat automation bot built with Python, PyAutoGUI, and OpenAI API.',
+          tag: 'Python · PyAutoGUI',
+          url: 'https://github.com/Techno-ProCoder',
+          stack: ['Python', 'OpenAI API', 'VS Code'],
+          detail: 'Captures active desktop chat threads using coordinate-calibrated GUI automation, verifies the latest sender, and dispatches context-aware natural replies automatically.',
+        },
+        {
+          title: 'Mobile App (Flutter & SQL)',
+          category: 'Automation & Mobile',
+          summary: 'Cross-platform mobile app pairing a Flutter UI with a secure SQL backend and user authentication (2024).',
+          tag: 'Flutter · SQL · 2024',
+          url: 'https://github.com/Techno-ProCoder',
+          stack: ['Flutter', 'SQL', 'Java', 'HTML/CSS'],
+          detail: 'Built a responsive cross-platform mobile client in Flutter backed by a structured SQL data layer for authenticated sessions and reliable record storage.',
+        },
+      ];
+
+      const FILTERS = ['All (10)', 'Full-Stack & DB', 'Security & Systems', 'AI & ML', 'Automation & Mobile'];
+      let activeFilter = 'All (10)';
+      let activeSkill = null;
+
+      const projectFiltersEl = document.getElementById('projectFilters');
+      const projectsListEl = document.getElementById('projectsList');
+      const activeSkillBannerEl = document.getElementById('activeSkillBanner');
+      const clearSkillFilterBtn = document.getElementById('clearSkillFilterBtn');
+
+      function renderFilters() {
+        projectFiltersEl.innerHTML = '';
+        FILTERS.forEach((filter) => {
+          const isActive = filter === activeFilter;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'rounded-md border px-3 py-1.5 font-mono text-xs transition';
+          btn.style.backgroundColor = isActive ? 'var(--accent-soft)' : 'var(--bg-surface)';
+          btn.style.borderColor = isActive ? 'var(--accent)' : 'var(--border-hairline)';
+          btn.style.color = isActive ? 'var(--accent-text)' : 'var(--text-secondary)';
+          btn.style.fontWeight = isActive ? '600' : '400';
+          btn.textContent = filter;
+          btn.addEventListener('click', () => {
+            activeFilter = filter;
+            renderFilters();
+            renderProjects();
+          });
+          projectFiltersEl.appendChild(btn);
+        });
+      }
+
+      function renderProjects() {
+        projectsListEl.innerHTML = '';
+        const list = activeFilter === 'All (10)'
+          ? PROJECTS
+          : PROJECTS.filter((p) => p.category === activeFilter);
+
+        if (activeSkill) {
+          const matchCount = list.filter((p) => p.stack.includes(activeSkill)).length;
+          activeSkillBannerEl.textContent = `Highlighting ${matchCount} project${matchCount === 1 ? '' : 's'} using "${activeSkill}"`;
+          activeSkillBannerEl.classList.remove('hidden');
+          clearSkillFilterBtn.classList.remove('hidden');
+        } else {
+          activeSkillBannerEl.classList.add('hidden');
+          clearSkillFilterBtn.classList.add('hidden');
+        }
+
+        list.forEach((proj, idx) => {
+          const isMatched = activeSkill && proj.stack.includes(activeSkill);
+          const item = document.createElement('div');
+          item.className = `project-row ${isMatched ? 'skill-matched' : ''}`;
+          item.setAttribute('data-open', (idx === 0 && !activeSkill) || isMatched ? 'true' : 'false');
+
+          const stackHtml = proj.stack.map((tech) => {
+            const hl = tech === activeSkill;
+            return `<span class="rounded border px-2 py-0.5 font-mono text-[11px]" style="background-color:${hl ? 'var(--accent-soft)' : 'var(--bg-elevated)'}; border-color:${hl ? 'var(--accent)' : 'var(--border-hairline)'}; color:${hl ? 'var(--accent-text)' : 'var(--text-secondary)'};">${tech}</span>`;
+          }).join('');
+
+          item.innerHTML = `
+            <button
+              type="button"
+              class="project-toggle grid w-full grid-cols-1 items-center gap-2 px-3 py-5 text-left md:grid-cols-12 md:gap-4"
+              aria-expanded="${(idx === 0 && !activeSkill) || isMatched ? 'true' : 'false'}"
+            >
+              <div class="font-semibold text-t-primary md:col-span-3">${proj.title}</div>
+              <div class="text-xs leading-relaxed text-t-secondary sm:text-sm md:col-span-6">${proj.summary}</div>
+              <div class="flex items-center justify-between gap-3 md:col-span-3 md:justify-end">
+                <span class="font-mono text-xs text-t-accent">${proj.tag}</span>
+                <svg class="accordion-chevron h-4 w-4 shrink-0 text-t-muted transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <div class="px-3 pb-5 pt-1 md:grid md:grid-cols-12 md:gap-4">
+                  <div class="md:col-start-4 md:col-span-9">
+                    <p class="text-xs leading-relaxed text-t-secondary sm:text-sm">${proj.detail}</p>
+                    <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
+                      <div class="flex flex-wrap gap-1.5">${stackHtml}</div>
+                      <a
+                        href="${proj.url}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-t-primary underline underline-offset-4 transition hover:text-t-accent"
+                      >
+                        View on GitHub ↗
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          const toggleBtn = item.querySelector('.project-toggle');
+          toggleBtn.addEventListener('click', () => {
+            const isOpen = item.getAttribute('data-open') === 'true';
+            item.setAttribute('data-open', String(!isOpen));
+            toggleBtn.setAttribute('aria-expanded', String(!isOpen));
+          });
+
+          projectsListEl.appendChild(item);
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         6. TOOLS GRID WITH INTERACTIVE SKILL-TO-PROJECT HIGHLIGHTING
+         ------------------------------------------------------------------- */
+      const TOOL_COLUMNS = [
+        { title: 'Languages', items: ['C', 'C++', 'Python', 'Java', 'JavaScript', 'SQL', 'R', 'HTML/CSS'] },
+        { title: 'Data & Analytics', items: ['Pandas', 'NumPy', 'Excel', 'Power BI', 'DAX', 'EDA', 'Data Visualization', 'VBA'] },
+        { title: 'Backend & DB', items: ['Node.js', 'Express', 'PostgreSQL', 'OracleDB', 'PL/pgSQL', 'JWT', 'RBAC'] },
+        { title: 'Frontend & Mobile', items: ['React 18', 'Vite', 'Tailwind CSS', 'PWA', 'Flutter'] },
+        { title: 'AI, ML & Tools', items: ['Scikit-learn', 'OpenAI API', 'LSTM', 'Git', 'GitHub', 'Linux', 'VS Code', 'Google Colab', 'MATLAB'] },
+      ];
+
+      const toolsGridEl = document.getElementById('toolsGrid');
+
+      function renderTools() {
+        toolsGridEl.innerHTML = '';
+        TOOL_COLUMNS.forEach((col) => {
+          const colEl = document.createElement('div');
+          colEl.className = 'border-t pt-4 theme-border';
+          colEl.innerHTML = `<h3 class="mb-3.5 font-mono text-xs text-t-muted">${col.title}</h3>`;
+          const wrap = document.createElement('div');
+          wrap.className = 'flex flex-wrap gap-2';
+
+          col.items.forEach((skill) => {
+            const count = PROJECTS.filter((p) => p.stack.includes(skill)).length;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `skill-pill inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-xs ${activeSkill === skill ? 'active-skill' : ''}`;
+            btn.innerHTML = count > 0
+              ? `<span>${skill}</span><span class="rounded px-1 text-[10px] opacity-75" style="background-color:var(--bg-elevated);">${count}</span>`
+              : `<span>${skill}</span>`;
+
+            btn.addEventListener('click', () => {
+              if (activeSkill === skill) {
+                activeSkill = null;
+                showToast('Skill highlight cleared');
+              } else {
+                activeSkill = skill;
+                activeFilter = 'All (10)';
+                renderFilters();
+                if (count > 0) {
+                  showToast(`Highlighted ${count} project${count === 1 ? '' : 's'} using ${skill}`);
+                  document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                  showToast(`${skill} — core skill in toolkit`);
+                }
+              }
+              renderTools();
+              renderProjects();
+            });
+            wrap.appendChild(btn);
+          });
+
+          colEl.appendChild(wrap);
+          toolsGridEl.appendChild(colEl);
+        });
+      }
+
+      clearSkillFilterBtn.addEventListener('click', () => {
+        activeSkill = null;
+        renderTools();
+        renderProjects();
+      });
+
+      renderFilters();
+      renderProjects();
+      renderTools();
+
+      /* -------------------------------------------------------------------
+         7. RESUME EXPAND/COLLAPSE & PRINT
+         ------------------------------------------------------------------- */
+      const resumeWrapper = document.getElementById('resumeWrapper');
+      const btnToggleResume = document.getElementById('btnToggleResume');
+      const resumeToggleText = document.getElementById('resumeToggleText');
+      const resumeToggleIcon = document.getElementById('resumeToggleIcon');
+      const btnPrintResume = document.getElementById('btnPrintResume');
+
+      btnToggleResume?.addEventListener('click', () => {
+        const isOpen = resumeWrapper.getAttribute('data-open') === 'true';
+        resumeWrapper.setAttribute('data-open', String(!isOpen));
+        btnToggleResume.setAttribute('aria-expanded', String(!isOpen));
+        resumeToggleText.textContent = isOpen ? 'Expand Full Resume' : 'Collapse Full Resume';
+        resumeToggleIcon.classList.toggle('rotate-180', !isOpen);
+      });
+
+      btnPrintResume?.addEventListener('click', () => {
+        if (resumeWrapper.getAttribute('data-open') !== 'true') {
+          resumeWrapper.setAttribute('data-open', 'true');
+          resumeToggleText.textContent = 'Collapse Full Resume';
+          resumeToggleIcon.classList.add('rotate-180');
+        }
+        window.print();
+      });
+
+      /* -------------------------------------------------------------------
+         8. COMMAND PALETTE (Ctrl+K / Cmd+K)
+         ------------------------------------------------------------------- */
+      const cmdModal = document.getElementById('cmdModal');
+      const cmdInput = document.getElementById('cmdInput');
+      const cmdList = document.getElementById('cmdList');
+      const cmdCloseBtn = document.getElementById('cmdCloseBtn');
+
+      const COMMANDS = [
+        { label: 'Jump to Automod CRM RBAC Simulator', tag: 'Section', run: () => document.getElementById('simulator').scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Jump to Projects (10)', tag: 'Section', run: () => document.getElementById('projects').scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Jump to Springer LNCS Publication', tag: 'Section', run: () => document.getElementById('published').scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Jump to Capabilities', tag: 'Section', run: () => document.getElementById('capabilities').scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Jump to Tools & Skills', tag: 'Section', run: () => document.getElementById('tools').scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Jump to Resume (Read & Download)', tag: 'Section', run: () => document.getElementById('resume').scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Jump to Contact', tag: 'Section', run: () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Toggle Light / Dark Mode', tag: 'Shortcut: T', run: () => toggleTheme(true) },
+        { label: 'Copy Email (aarpitroul@gmail.com)', tag: 'Action', run: () => copyEmailWithSparkle() },
+        { label: 'Trigger Confetti Mode', tag: 'Fun', run: () => { spawnConfetti(window.innerWidth / 2, window.innerHeight / 3, 55); showToast('Confetti Mode!'); } },
+        { label: 'Trigger Matrix Boost (Hero Canvas)', tag: 'Fun', run: () => { matrixBoostUntil = performance.now() + 4500; window.scrollTo({ top: 0, behavior: 'smooth' }); showToast('Matrix Boost engaged for 4.5s!'); } },
+        { label: 'Open GitHub Profile', tag: 'External', run: () => window.open('https://github.com/Techno-ProCoder', '_blank', 'noopener') },
+        { label: 'Open LinkedIn Profile', tag: 'External', run: () => window.open('https://www.linkedin.com/in/aarpit-kumar', '_blank', 'noopener') },
+        { label: 'Open CodeChef Profile (1,800+)', tag: 'External', run: () => window.open('https://www.codechef.com/users/aroul_be24', '_blank', 'noopener') },
+      ];
+
+      function renderCommands(query = '') {
+        const q = query.trim().toLowerCase();
+        const matches = COMMANDS.filter((c) => c.label.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q));
+        cmdList.innerHTML = '';
+
+        if (matches.length === 0) {
+          cmdList.innerHTML = '<div class="px-3 py-6 text-center font-mono text-xs text-t-muted">No matching commands.</div>';
+          return;
+        }
+
+        matches.forEach((cmd) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-xs text-t-primary transition hover:bg-blue-500/15';
+          btn.innerHTML = `<span>${cmd.label}</span><span class="font-mono text-[10px] text-t-muted">${cmd.tag}</span>`;
+          btn.addEventListener('click', () => {
+            closeCmdModal();
+            cmd.run();
+          });
+          cmdList.appendChild(btn);
+        });
+      }
+
+      function openCmdModal() {
+        cmdModal.classList.remove('hidden');
+        cmdModal.classList.add('flex');
+        cmdInput.value = '';
+        renderCommands('');
+        setTimeout(() => cmdInput.focus(), 20);
+      }
+
+      function closeCmdModal() {
+        cmdModal.classList.add('hidden');
+        cmdModal.classList.remove('flex');
+      }
+
+      document.getElementById('cmdPaletteBtn')?.addEventListener('click', openCmdModal);
+      document.getElementById('cmdPaletteBtnMobile')?.addEventListener('click', openCmdModal);
+      cmdCloseBtn?.addEventListener('click', closeCmdModal);
+      cmdModal?.addEventListener('click', (e) => { if (e.target === cmdModal) closeCmdModal(); });
+      cmdInput?.addEventListener('input', (e) => renderCommands(e.target.value));
+
+      // Global Keyboard Shortcuts: Ctrl+K / Cmd+K, Escape, T (theme)
+      window.addEventListener('keydown', (e) => {
+        const tag = (e.target.tagName || '').toLowerCase();
+        const isTyping = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
+
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (cmdModal.classList.contains('hidden')) openCmdModal();
+          else closeCmdModal();
+          return;
+        }
+        if (e.key === 'Escape') {
+          closeCmdModal();
+          return;
+        }
+        if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 't') {
+          toggleTheme(true);
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         9. PLAYFUL MINI DEVELOPER TERMINAL (>_)
+         ------------------------------------------------------------------- */
+      const terminalFab = document.getElementById('terminalFab');
+      const terminalWidget = document.getElementById('terminalWidget');
+      const terminalCloseBtn = document.getElementById('terminalCloseBtn');
+      const terminalForm = document.getElementById('terminalForm');
+      const terminalInput = document.getElementById('terminalInput');
+      const terminalOutput = document.getElementById('terminalOutput');
+
+      function appendTerminalLine(html) {
+        const div = document.createElement('div');
+        div.className = 'mt-1.5';
+        div.innerHTML = html;
+        terminalOutput.appendChild(div);
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+      }
+
+      terminalFab?.addEventListener('click', () => {
+        const hidden = terminalWidget.classList.toggle('hidden');
+        if (!hidden) setTimeout(() => terminalInput.focus(), 30);
+      });
+
+      terminalCloseBtn?.addEventListener('click', () => {
+        terminalWidget.classList.add('hidden');
+      });
+
+      terminalForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = terminalInput.value.trim();
+        if (!raw) return;
+        const cmd = raw.toLowerCase();
+        terminalInput.value = '';
+
+        appendTerminalLine(`<span class="text-t-accent font-semibold">aarpit@thapar:~$</span> <span class="text-t-primary">${raw}</span>`);
+
+        switch (cmd) {
+          case 'help':
+            appendTerminalLine('Commands: <span class="text-t-primary">whoami, stats, projects, paper, skills, theme, contact, coffee, clear</span>');
+            break;
+          case 'whoami':
+            appendTerminalLine('Aarpit Kumar Roul — B.Tech CSE @ Thapar Institute (9.15 CGPA), Full-Stack &amp; ML Builder.');
+            break;
+          case 'stats':
+            appendTerminalLine('CGPA: 9.15 | CodeChef: 1,800+ (Diamond) | Projects: 10 | Springer LNCS: 1');
+            break;
+          case 'projects':
+            appendTerminalLine('Top builds: Automod CRM, RoomEase DBMS, PhotoShield, Security Log Analyzer, MNIST OCR (95.8%), Jarvis.');
+            break;
+          case 'paper':
+            appendTerminalLine('ICDCIT 2026 (Springer LNCS): "Fusing Personality Profiles and Social Media Insights for Stress Detection"');
+            break;
+          case 'skills':
+            appendTerminalLine('C++, Python, SQL, React 18, Node.js, PostgreSQL, Power BI, Scikit-learn, Flutter.');
+            break;
+          case 'theme':
+            toggleTheme(true);
+            appendTerminalLine(`Theme switched to <span class="text-t-primary">${getCurrentTheme()}</span> mode.`);
+            break;
+          case 'contact':
+            copyEmailWithSparkle();
+            appendTerminalLine('Email copied: <span class="text-t-primary">aarpitroul@gmail.com</span> | +91 70098 81866');
+            break;
+          case 'coffee':
+            spawnConfetti(window.innerWidth - 100, window.innerHeight - 120, 20);
+            appendTerminalLine('☕ Brewing espresso... 100% ready to ship code.');
+            break;
+          case 'clear':
+            terminalOutput.innerHTML = '';
+            break;
+          default:
+            appendTerminalLine(`Command not found: <span class="text-t-primary">${raw}</span>. Type <span class="text-t-accent">help</span>.`);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
